@@ -239,3 +239,4 @@ npm run build
 ## 20. Limitations and Future Enhancements
 - **Single-Replica Socket.IO Limitation:** Socket.IO rooms and online presence (`onlineUsers` Map) are stored in single-process memory. Scaling the backend beyond 1 replica requires a shared adapter such as `@socket.io/redis-adapter` and Redis for cross-pod broadcasting and presence.
 - **Future Enhancements:** Add Redis adapter for horizontal backend scaling, TLS termination via Kubernetes Ingress, and automated Helm chart packaging.
+# teamconnect
