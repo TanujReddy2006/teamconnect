@@ -183,6 +183,8 @@ The declarative `Jenkinsfile` runs 11 stages:
 10. **Deployment Verification** (HTTP health checks & `kubectl rollout status`)
 11. **Notifications** (clear build summary in `post`)
 
+> **Tip:** Enable **Poll SCM (`* * * * *`)** in Jenkins Build Triggers to automatically run the pipeline whenever new commits are pushed to `main`.
+
 ## 15. Kubernetes Setup and Deployment
 Enable Kubernetes in Docker Desktop, build the local images, create the Secret, and apply manifests:
 ```powershell
