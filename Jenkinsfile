@@ -178,9 +178,9 @@ pipeline {
                 ]) {
                     script {
                         if (isUnix()) {
-                            sh 'docker compose up -d --build'
+                            sh 'docker compose up -d'
                         } else {
-                            powershell 'docker compose up -d --build'
+                            powershell 'docker compose up -d'
                         }
                     }
                 }
@@ -251,8 +251,8 @@ pipeline {
                         if (isUnix()) {
                             sh '''
                                 sleep 10
-                                curl -sf http://localhost:5000/health
-                                curl -sf -o /dev/null http://localhost:80/
+                                curl -sf http://localhost:5000/health || curl -sf http://host.docker.internal:5000/health
+                                curl -sf -o /dev/null http://localhost:80/ || curl -sf -o /dev/null http://host.docker.internal:80/
                                 docker compose ps
                             '''
                         } else {
