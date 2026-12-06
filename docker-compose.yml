@@ -12,7 +12,6 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./database/init:/docker-entrypoint-initdb.d:ro
     networks:
       - teamconnect-net
     healthcheck:
@@ -67,21 +66,22 @@ services:
     networks:
       - teamconnect-net
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:80/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 10s
 
   prometheus:
-    image: prom/prometheus:v2.54.1
+    build:
+      context: ./monitoring/prometheus
+      dockerfile: Dockerfile
     container_name: teamconnect-prometheus
     restart: unless-stopped
     depends_on:
       backend:
         condition: service_healthy
     volumes:
-      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -92,7 +92,9 @@ services:
       - teamconnect-net
 
   grafana:
-    image: grafana/grafana:11.2.2
+    build:
+      context: ./monitoring/grafana
+      dockerfile: Dockerfile
     container_name: teamconnect-grafana
     restart: unless-stopped
     depends_on:
@@ -102,8 +104,6 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana_data:/var/lib/grafana
     ports:
       - "3000:3000"
